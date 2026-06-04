@@ -1,0 +1,25 @@
+# Build outputs
+bin/
+obj/
+
+# Logs
+Logs/
+
+# Firebase key - NEVER commit
+firebase-key.json
+firebase-key.json.json
+stapplive-70d4a0e300c3.json
+
+# User settings
+*.user
+*.suo
+
+# Environment specific
+appsettings.Development.json
+
+# Published output
+publish/
+
+# VS files
+.vs/
+*.csproj.user

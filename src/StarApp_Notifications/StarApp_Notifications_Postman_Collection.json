@@ -1,0 +1,227 @@
+{
+  "info": {
+    "name": "StarApp Notifications API",
+    "description": "API collection for StarApp Notifications Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Send Notification to User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Internal-Key",
+            "value": "starapp-secret-key",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 123,\n  \"title\": \"StarApp\",\n  \"body\": \"Test notification\",\n  \"type\": \"test\",\n  \"referenceId\": \"0\",\n  \"imageUrl\": \"\",\n  \"data\": {\n    \"screen\": \"home\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/notifications/send-to-user",
+          "host": ["{{base_url}}"],
+          "path": ["api", "notifications", "send-to-user"]
+        }
+      }
+    },
+    {
+      "name": "Send Chat Message Notification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Internal-Key",
+            "value": "starapp-secret-key",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 456,\n  \"title\": \"John Doe\",\n  \"body\": \"Hey, how are you?\",\n  \"type\": \"chat_message\",\n  \"referenceId\": \"msg_789\",\n  \"imageUrl\": \"https://example.com/avatar.jpg\",\n  \"data\": {\n    \"screen\": \"chat\",\n    \"roomId\": \"101\",\n    \"senderId\": \"123\",\n    \"messageType\": \"text\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/notifications/send-to-user",
+          "host": ["{{base_url}}"],
+          "path": ["api", "notifications", "send-to-user"]
+        }
+      }
+    },
+    {
+      "name": "Send Live Stream Started Notification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Internal-Key",
+            "value": "starapp-secret-key",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 789,\n  \"title\": \"Jane Smith is live!\",\n  \"body\": \"Playing games and chatting\",\n  \"type\": \"live_stream_started\",\n  \"referenceId\": \"stream_456\",\n  \"imageUrl\": \"https://example.com/thumbnail.jpg\",\n  \"data\": {\n    \"screen\": \"live_stream\",\n    \"streamId\": \"456\",\n    \"streamerId\": \"123\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/notifications/send-to-user",
+          "host": ["{{base_url}}"],
+          "path": ["api", "notifications", "send-to-user"]
+        }
+      }
+    },
+    {
+      "name": "Send Gift Received Notification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Internal-Key",
+            "value": "starapp-secret-key",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 999,\n  \"title\": \"Gift Received!\",\n  \"body\": \"Mike sent you a Diamond Ring\",\n  \"type\": \"gift_received\",\n  \"referenceId\": \"gift_tx_1234\",\n  \"imageUrl\": \"https://example.com/diamond-ring.png\",\n  \"data\": {\n    \"screen\": \"profile\",\n    \"giftId\": \"50\",\n    \"senderId\": \"555\",\n    \"coins\": \"1000\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/notifications/send-to-user",
+          "host": ["{{base_url}}"],
+          "path": ["api", "notifications", "send-to-user"]
+        }
+      }
+    },
+    {
+      "name": "Send PK Invite Notification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Internal-Key",
+            "value": "starapp-secret-key",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 888,\n  \"title\": \"PK Battle Invite\",\n  \"body\": \"Sarah invited you to a PK battle\",\n  \"type\": \"pk_invite\",\n  \"referenceId\": \"pk_battle_777\",\n  \"imageUrl\": \"https://example.com/sarah-avatar.jpg\",\n  \"data\": {\n    \"screen\": \"pk_battle\",\n    \"battleId\": \"777\",\n    \"inviterId\": \"444\",\n    \"expiresIn\": \"60\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/notifications/send-to-user",
+          "host": ["{{base_url}}"],
+          "path": ["api", "notifications", "send-to-user"]
+        }
+      }
+    },
+    {
+      "name": "Test Invalid API Key",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Internal-Key",
+            "value": "wrong-key",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 123,\n  \"title\": \"Test\",\n  \"body\": \"This should fail\",\n  \"type\": \"test\",\n  \"referenceId\": \"0\",\n  \"imageUrl\": \"\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/notifications/send-to-user",
+          "host": ["{{base_url}}"],
+          "path": ["api", "notifications", "send-to-user"]
+        }
+      }
+    },
+    {
+      "name": "Test Missing API Key",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 123,\n  \"title\": \"Test\",\n  \"body\": \"This should fail\",\n  \"type\": \"test\",\n  \"referenceId\": \"0\",\n  \"imageUrl\": \"\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/notifications/send-to-user",
+          "host": ["{{base_url}}"],
+          "path": ["api", "notifications", "send-to-user"]
+        }
+      }
+    },
+    {
+      "name": "Test Invalid Request (Missing Title)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Internal-Key",
+            "value": "starapp-secret-key",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 123,\n  \"body\": \"This should fail validation\",\n  \"type\": \"test\",\n  \"referenceId\": \"0\",\n  \"imageUrl\": \"\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/notifications/send-to-user",
+          "host": ["{{base_url}}"],
+          "path": ["api", "notifications", "send-to-user"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://localhost:7005",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+@StarApp_Notifications_HostAddress = http://localhost:5216
+
+GET {{StarApp_Notifications_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
